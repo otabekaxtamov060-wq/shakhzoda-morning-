@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Shakhzoda 🪽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #d45b72;
+      --rose-dark: #b9445c;
+      --ink: #3c2a2d;
+      --muted: #6c575a;
+      --card: rgba(255, 252, 249, 0.96);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, #fde8e4 0%, #fff6f2 50%, #fbe2dc 100%);
+      padding: 22px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 6px 0 16px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(212, 91, 114, 0.28);
+      transition: all 0.25s ease;
+    }
+    .dot.active { width: 26px; background: var(--rose); }
+    .stage {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 24px 20px 22px;
+      box-shadow: 0 22px 50px rgba(145, 78, 92, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      position: relative;
+      z-index: 2;
+    }
+    .screen { display: none; animation: fadeIn 0.3s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wing-circle {
+      width: 84px; height: 84px; margin: 4px auto 18px; border-radius: 999px;
+      background: linear-gradient(145deg, #fde2dc, #f6c6cf);
+      display: grid; place-items: center; font-size: 2.3rem;
+      box-shadow: 0 10px 24px rgba(212, 91, 114, 0.16);
+    }
+    .final-title { font-family: "Cormorant Garamond", serif; font-size: 2.15rem; text-align: center; line-height: 1.15; }
+    .final-name { font-family: "Dancing Script", cursive; color: var(--rose); font-size: 2.35rem; text-align: center; margin: 4px 0 14px; }
+    .final-msg { text-align: center; color: var(--muted); line-height: 1.65; font-size: 0.98rem; margin-bottom: 22px; }
+
+    .envelope {
+      position: relative; width: 224px; height: 136px; margin: 2px auto 14px;
+      background: #f7cad0; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 12px 26px rgba(212, 91, 114, 0.18);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .envelope:hover { transform: translateY(-2px); }
+    .envelope-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 74px;
+      background: #f3b8c2; clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.45s ease;
+      z-index: 3;
+    }
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .envelope-card {
+      position: relative; z-index: 2; width: 164px; margin: 14px auto 0;
+      background: #fff; border-radius: 8px; padding: 10px 12px; text-align: center;
+      transition: transform 0.45s ease;
+    }
+    .envelope.open .envelope-card {
+      transform: translateY(-10px);
+    }
+    .envelope-card .mini-title { font-family: "Dancing Script", cursive; color: var(--rose); font-size: 1.05rem; }
+    .tap-hint {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .letter-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 0 18px;
+      border: 1px solid #f5e2df;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(10px);
+      transition: max-height 0.65s ease, opacity 0.5s ease, transform 0.5s ease, padding 0.5s ease;
+    }
+    .letter-box.open {
+      max-height: 700px;
+      opacity: 1;
+      transform: translateY(0);
+      padding: 20px 18px;
+    }
+    .script-heading { font-family: "Dancing Script", cursive; color: var(--rose); font-size: 1.85rem; text-align: center; margin-bottom: 12px; }
+    .letter-text { font-size: 0.97rem; line-height: 1.66; color: var(--ink); text-align: center; }
+    .sign-off { font-family: "Dancing Script", cursive; color: var(--rose); font-size: 1.5rem; text-align: center; margin-top: 14px; }
+
+    .gallery-title { font-family: "Cormorant Garamond", serif; font-size: 1.68rem; text-align: center; }
+    .gallery-sub { text-align: center; font-size: 0.88rem; color: var(--muted); margin: 4px 0 16px; }
+    .polaroid-main { background: #fff; padding: 10px 10px 14px; border-radius: 14px; box-shadow: 0 10px 24px rgba(60,42,45,0.1); margin-bottom: 12px; cursor: pointer; }
+    .polaroid-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .polaroid-mini { background: #fff; padding: 8px 8px 12px; border-radius: 12px; box-shadow: 0 8px 20px rgba(60,42,45,0.09); cursor: pointer; }
+    .polaroid-main img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; border-radius: 8px; display: block; }
+    .polaroid-mini img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; border-radius: 8px; display: block; }
+    .caption { font-family: "Dancing Script", cursive; font-size: 1.25rem; text-align: center; margin-top: 8px; }
+
+    .nav-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; margin-top: 16px; }
+    .btn { border: none; border-radius: 16px; padding: 14px 16px; font-size: 0.96rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { width: 100%; background: var(--rose); color: #fff; box-shadow: 0 10px 22px rgba(212,91,114,0.28); }
+    .btn-secondary { background: #faece8; color: var(--ink); }
+    .sparkle-status { text-align: center; margin-top: 10px; min-height: 20px; font-size: 0.9rem; color: var(--rose-dark); font-weight: 500; }
+    .footer-note { margin-top: 16px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+    .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+    .fx-item {
+      position: absolute; top: -24px; font-size: 20px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(108vh) rotate(360deg); opacity: 0; }
+    }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(34,20,24,0.8);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 100%; max-height: 82vh; border-radius: 16px; }
+  </style>
+</head>
+<body>
+  <div class="fx-layer" id="fxLayer"></div>
+
+  <div class="dots" id="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+  <main class="stage">
+    <!-- 0: Final / Start -->
+    <section class="screen active" id="screen-0">
+      <div class="wing-circle">🪽</div>
+      <h1 class="final-title">Have a Beautiful Day</h1>
+      <div class="final-name">Shakhzoda</div>
+      <p class="final-msg">
+        May your morning be filled with soft sunlight, gentle smiles, peace in your heart, and every good thing you deserve today.
+      </p>
+      <button class="btn btn-primary" type="button" onclick="sendSparkle()">Send a Morning Sparkle ✨</button>
+      <div class="sparkle-status" id="sparkleStatus"></div>
+      <button class="btn btn-secondary" style="width:100%; margin-top:8px;" type="button" onclick="goTo(1)">
+        Open Morning Letter →
+      </button>
+    </section>
+
+    <!-- 1: Letter -->
+    <section class="screen" id="screen-1">
+      <div class="envelope" id="envelope" onclick="toggleLetter()">
+        <div class="envelope-flap"></div>
+        <div class="envelope-card">
+          <div>✉️</div>
+          <div class="mini-title">Morning Note</div>
+        </div>
+      </div>
+      <div class="tap-hint" id="tapHint">Tap the envelope to read the letter</div>
+
+      <div class="letter-box" id="letterBox">
+        <div class="script-heading">My dearest Shakhzoda 🪽</div>
+        <p class="letter-text">
+          I hope this morning greets you as softly as you brighten my world. Every little moment, every laugh, and every quiet memory with you means more to me than words can easily hold. So take a deep breath, smile a little today, and remember that you are deeply appreciated and cared for. Wishing you a calm, golden, and truly wonderful day ahead.
+        </p>
+        <div class="sign-off">Always thinking of you ♥</div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" type="button" onclick="goTo(0)">← Back</button>
+        <button class="btn btn-primary" type="button" onclick="goTo(2)">Photos →</button>
+      </div>
+    </section>
+
+    <!-- 2: Photos -->
+    <section class="screen" id="screen-2">
+      <h2 class="gallery-title">Little Pieces of Happiness</h2>
+      <p class="gallery-sub">Tap any photo to view it closer</p>
+      <div class="polaroid-main" onclick="openModal('https://i.ibb.co/dJ2mcydW/IMG-20261213-234519-344.jpg')">
+        <img src="https://i.ibb.co/dJ2mcydW/IMG-20261213-234519-344.jpg" alt="Every morning feels brighter" />
+        <div class="caption">Every morning feels brighter</div>
+      </div>
+      <div class="polaroid-row">
+        <div class="polaroid-mini" onclick="openModal('https://i.ibb.co/tMQRqDS3/IMG-20261211-013514-746.jpg')">
+          <img src="https://i.ibb.co/tMQRqDS3/IMG-20261211-013514-746.jpg" alt="My favorite view" />
+          <div class="caption">My favorite view</div>
+        </div>
+        <div class="polaroid-mini" onclick="openModal('https://i.ibb.co/s9yrnCG7/IMG-20261211-013346-510.jpg')">
+          <img src="https://i.ibb.co/s9yrnCG7/IMG-20261211-013346-510.jpg" alt="Always in my heart" />
+          <div class="caption">Always in my heart</div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" type="button" onclick="goTo(1)">← Back</button>
+        <button class="btn btn-primary" type="button" onclick="goTo(3)">Last Wish →</button>
+      </div>
+    </section>
+
+    <!-- 3: Last Wish -->
+    <section class="screen" id="screen-3">
+      <div class="letter-box open">
+        <div class="script-heading">One Last Wish 🪽</div>
+        <p class="letter-text">
+          May today be gentle with you, bring easy smiles, and leave every worry far behind.
+        </p>
+        <div class="sign-off">For Shakhzoda 🪽</div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" type="button" onclick="goTo(2)">← Back</button>
+        <button class="btn btn-primary" type="button" onclick="goTo(0)">↻ Read Again</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-note">Made with warmth for Shakhzoda 🪽</div>
+
+  <div class="modal" id="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="Full view" />
+  </div>
+
+  <script>
+    let current = 0;
+    const screens = document.querySelectorAll(".screen");
+    const dots = document.querySelectorAll(".dot");
+
+    function goTo(index) {
+      current = (index + screens.length) % screens.length;
+      screens.forEach((s, i) => s.classList.toggle("active", i === current));
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+    }
+
+    function toggleLetter() {
+      const env = document.getElementById("envelope");
+      const box = document.getElementById("letterBox");
+      const hint = document.getElementById("tapHint");
+      const opened = env.classList.toggle("open");
+      box.classList.toggle("open", opened);
+      hint.textContent = opened ? "Tap the envelope to close" : "Tap the envelope to read the letter";
+    }
+
+    function openModal(src) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function sendSparkle() {
+      const el = document.getElementById("sparkleStatus");
+      el.textContent = "✨ Morning sparkle sent to Shakhzoda 🪽";
+      const layer = document.getElementById("fxLayer");
+      const icons = ["✨", "✦", "💕", "🪽"];
+      for (let i = 0; i < 24; i++) {
+        const item = document.createElement("span");
+        item.className = "fx-item";
+        item.textContent = icons[i % icons.length];
+        item.style.left = Math.random() * 100 + "%";
+        item.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+        layer.appendChild(item);
+        setTimeout(() => item.remove(), 3400);
+      }
+    }
+  </script>
+</body>
+</html>
